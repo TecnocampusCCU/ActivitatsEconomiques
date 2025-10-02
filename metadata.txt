@@ -8,9 +8,9 @@
 
 [general]
 name=ActivitatsEconomiques
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.44
 description=ActivitatsEconomiques
-version=Q3.250217
+version=Q4.251002
 author=CCU
 email=jlopez@tecnocampus.cat
 
@@ -37,3 +37,5 @@ experimental=False
 # deprecated flag (applies to the whole plugin, not just a single version)
 deprecated=False
 
+# Add Qt6 compatibility
+supportsQt6=True

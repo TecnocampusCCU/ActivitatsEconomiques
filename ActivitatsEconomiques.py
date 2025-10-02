@@ -30,19 +30,19 @@ from os.path import expanduser
 
 import processing # type: ignore
 import psycopg2
-from PyQt5.QtCore import *
-from PyQt5.QtGui import *
-from PyQt5.QtSql import *
-from PyQt5.QtWidgets import (QAction, QApplication, QColorDialog,
-                             QDialogButtonBox, QFileDialog, QGridLayout,
-                             QMessageBox, QProgressBar, QSizePolicy, QToolBar)
 from qgis.core import (Qgis, QgsClassificationQuantile, QgsCoordinateReferenceSystem, 
                        QgsDataSourceUri, QgsFeature, QgsFillSymbol, QgsGeometry,
                        QgsGradientColorRamp, QgsGraduatedSymbolRenderer,
                        QgsLayerTreeLayer, QgsProject, QgsRenderContext,
                        QgsVectorLayer, QgsVectorLayerExporter)
 from qgis.gui import QgsMessageBar
+from qgis.PyQt.QtCore import *
 from qgis.PyQt.QtCore import QCoreApplication, QSettings, QTranslator
+from qgis.PyQt.QtGui import *
+from qgis.PyQt.QtSql import *
+from qgis.PyQt.QtWidgets import (QAction, QApplication, QColorDialog,
+                                 QDialogButtonBox, QFileDialog, QGridLayout,
+                                 QMessageBox, QProgressBar, QSizePolicy, QToolBar)
 from qgis.utils import iface
 
 # Import the code for the dialog
@@ -63,7 +63,7 @@ micolor_ZI=None
 micolor_Graf=None
 Fitxer=""
 Path_Inicial=expanduser("~")
-Versio_modul="V_Q3.250217"
+Versio_modul="V_Q4.251002"
 progress=None
 versio_db = ""
 
@@ -137,10 +137,10 @@ class ActivitatsEconomiques:
             self.toolbar.setObjectName('CCU')
 
         self.bar = QgsMessageBar()
-        self.bar.setSizePolicy( QSizePolicy.Minimum, QSizePolicy.Fixed )
+        self.bar.setSizePolicy( QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed )
         self.dlg.setLayout(QGridLayout())
         self.dlg.layout().setContentsMargins(0, 0, 0, 0)
-        self.dlg.buttonbox = QDialogButtonBox(QDialogButtonBox.Ok)
+        self.dlg.buttonbox = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
         self.dlg.buttonbox.accepted.connect(self.run)
         self.dlg.buttonbox.setVisible(False)
         self.dlg.layout().addWidget(self.dlg.buttonbox, 0, 0, 2, 1)
@@ -598,7 +598,7 @@ class ActivitatsEconomiques:
     def on_click_Veure_ZI(self,state):
         """Aquesta es una funcio auxiliar que controla la visibilitat de diferents 
         elements de la interficie segons la opcio marcada"""
-        if state == QtCore.Qt.Checked:
+        if state == QtCore.Qt.CheckState.Checked:
             self.dlg.Poblacio_panel.setVisible(True)
             self.dlg.VeureZI_panel.setVisible(True)
             if (self.dlg.parcela.isChecked()):
@@ -1893,7 +1893,7 @@ class ActivitatsEconomiques:
         global TEMPORARY_PATH
 
 
-        self.dlg.setEnabled(False)
+        #self.dlg.setEnabled(False)
         if self.dlg.ZIGraf_radio.isChecked() and self.dlg.comboGraf.currentText() == 'Selecciona una entitat':
                 QMessageBox.information(None, "Error", "No hi ha seleccionada cap capa de xarxa")
                 self.dlg.setEnabled(True)
@@ -1913,7 +1913,7 @@ class ActivitatsEconomiques:
         if (self.dlg.RelacionarPoblacio.isChecked()):
             path = QFileDialog.getExistingDirectory(self.dlg,
                     "Busca la carpeta que conté els arxius provinents del mòdul TAULA RESUM", Path_Inicial+"\\",
-                    QFileDialog.ShowDirsOnly)
+                    QFileDialog.Option.ShowDirsOnly)
             trobat = True
             while trobat:
                 if (path != ''):
@@ -1955,7 +1955,7 @@ class ActivitatsEconomiques:
                         arxiuLlegit = True
                     else:
                         print ("No hi ha l'arxiu")
-                        path = QFileDialog.getExistingDirectory(self.dlg,"Busca la carpeta que conté els arxius provinents del mòdul TAULA RESUM", Path_Inicial+"/",QFileDialog.ShowDirsOnly)
+                        path = QFileDialog.getExistingDirectory(self.dlg,"Busca la carpeta que conté els arxius provinents del mòdul TAULA RESUM", Path_Inicial+"/",QFileDialog.Option.ShowDirsOnly)
                 else:
                     print ("Cancelat")
                     trobat = False
@@ -1968,7 +1968,7 @@ class ActivitatsEconomiques:
         progressMessageBar = self.bar.createMessage('Processant:')
         progress = QProgressBar()
         progress.setMaximum(100)
-        progress.setAlignment(Qt.AlignLeft|Qt.AlignTop)
+        progress.setAlignment(Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
         progressMessageBar.layout().addWidget(progress)
         self.bar.pushWidget(progressMessageBar, Qgis.Info)    
         self.bar.setEnabled(True)
@@ -2107,7 +2107,7 @@ class ActivitatsEconomiques:
                         vlayer_temp.dataProvider().addFeatures(vlayer.getFeatures())
                         symbols = vlayer_temp.renderer().symbols(QgsRenderContext())
                         symbol = symbols[0]
-                        symbol.setColor(self.dlg.ColorTopos.palette().color(1))
+                        symbol.setColor(self.dlg.ColorTopos.palette().color(QPalette.ColorRole.Button))
                 
                     else:
                         vlayer_temp = QgsVectorLayer(f"Polygon", titol3.decode('utf8'), "memory")
@@ -2307,7 +2307,7 @@ class ActivitatsEconomiques:
                             vlayer_temp.dataProvider().addFeatures(vlayer.getFeatures())
                             symbols = vlayer_temp.renderer().symbols(QgsRenderContext())
                             symbol=symbols[0]
-                            symbol.setColor(self.dlg.ColorZI.palette().color(1))
+                            symbol.setColor(self.dlg.ColorZI.palette().color(QPalette.ColorRole.Button))
                             symbol.setOpacity(self.dlg.Transparencia.value()/100)
                             QgsProject.instance().addMapLayer(vlayer_temp,False)
                             root = QgsProject.instance().layerTreeRoot()
@@ -2340,7 +2340,7 @@ class ActivitatsEconomiques:
                             vlayer_temp.dataProvider().addFeatures(vlayer.getFeatures())
                             symbols = vlayer_temp.renderer().symbols(QgsRenderContext())
                             symbol=symbols[0]
-                            symbol.setColor(self.dlg.ColorGraf.palette().color(1))
+                            symbol.setColor(self.dlg.ColorGraf.palette().color(QPalette.ColorRole.Button))
                             symbol.setOpacity(self.dlg.Transparencia.value()/100)
 
                             QgsProject.instance().addMapLayer(vlayer_temp,False)
@@ -2771,7 +2771,7 @@ class ActivitatsEconomiques:
         
         #self.populateComboBox(self.dlg.GrafCombo ,Grafs,'Selecciona connexió',True)
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result==1:
             # Do something useful here - delete the line containing pass and
